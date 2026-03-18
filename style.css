@@ -1,0 +1,31 @@
+body { margin:0; font-family:Arial; }
+
+.container { display:flex; }
+
+.sidebar {
+  width:200px;
+  height:100vh;
+  background:green;
+  color:white;
+  padding:20px;
+}
+
+.sidebar button {
+  width:100%;
+  margin:10px 0;
+  padding:10px;
+}
+
+.content {
+  flex:1;
+  padding:20px;
+  background:#e8f5e9;
+}
+
+input, select { margin:5px; padding:8px; }
+
+table { border-collapse:collapse; margin-top:20px; }
+
+td, th { border:1px solid black; padding:10px; }
+
+img { cursor:pointer; border-radius:5px; }

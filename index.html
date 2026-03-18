@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tree Plantation Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="sidebar">
+    <h2>🌱 Menu</h2>
+    <button onclick="showSection('dashboard')">Dashboard</button>
+    <button onclick="showSection('groups')">Groups</button>
+    <button onclick="showSection('members')">Members</button>
+    <button onclick="showSection('map')">Map</button>
+  </div>
+
+  <div class="content">
+
+    <!-- LOGIN -->
+    <div id="loginBox">
+      <input type="text" id="username" placeholder="Enter Username">
+      <button onclick="login()">Login</button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="section">
+      <h1>📊 Dashboard</h1>
+      <h2 id="stats"></h2>
+
+      <h3>📊 Group Chart</h3>
+      <canvas id="chart"></canvas>
+
+      <h3>🗳 Vote Best Group</h3>
+      <select id="voteGroup"></select>
+      <button onclick="voteGroup()">Vote</button>
+      <h3 id="voteResult"></h3>
+    </div>
+
+    <!-- GROUPS -->
+    <div id="groups" class="section" style="display:none;">
+      <h1>👥 Groups</h1>
+      <input type="text" id="groupName" placeholder="Group Name">
+      <button onclick="createGroup()">Create</button>
+      <ul id="groupList"></ul>
+    </div>
+
+    <!-- MEMBERS -->
+    <div id="members" class="section" style="display:none;">
+      <h1>👥 Members</h1>
+
+      <h3 id="groupMembersTitle"></h3>
+      <ul id="groupMembersList"></ul>
+
+      <input type="text" id="name" placeholder="Name">
+      <input type="text" id="area" placeholder="Area">
+      <input type="number" id="trees" placeholder="Trees">
+
+      <select id="groupSelect"></select>
+      <input type="file" id="photo">
+
+      <button onclick="addData()">Add</button>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Area</th>
+            <th>Trees</th>
+            <th>Group</th>
+            <th>Photo</th>
+            <th>Motivation</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+        <tbody id="tableData"></tbody>
+      </table>
+    </div>
+
+    <!-- MAP -->
+    <div id="map" class="section" style="display:none;">
+      <h1>📍 Map</h1>
+      <iframe id="mapFrame" width="90%" height="400"
+        src="https://maps.google.com/maps?q=india&output=embed"></iframe>
+    </div>
+
+  </div>
+</div>
+
+<!-- PHOTO POPUP -->
+<div id="photoPopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:black;">
+  <img id="popupImg" style="width:80%; margin:50px auto; display:block;">
+  <button onclick="closePhoto()" style="position:absolute; top:20px; right:20px;">❌</button>
+</div>
+
+<!-- CHAT (UPDATED) -->
+<div id="chatBox" style="display:none; position:fixed; bottom:0; right:0; width:250px; background:#fff;">
+  <h3 id="chatTitle">💬 Chat</h3>
+  <div id="chatMessages" style="height:150px; overflow:auto;"></div>
+  <input type="text" id="chatInput" placeholder="Message">
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
